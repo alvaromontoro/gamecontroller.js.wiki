@@ -18,14 +18,19 @@ The connected gamepads will be stored in a list of `gamepad` objects. **This `ga
       <td>ID of the controller.</td>
     </tr>
     <tr>
-      <td valign="top"><code>buttons</code></td>
-      <td valign="top">Integer</td>
-      <td>Number of buttons available on the gamepad.</td>
-    </tr>
-    <tr>
       <td valign="top"><code>axes</code></td>
       <td valign="top">Integer</td>
       <td>Number of axes/joysticks available on the gamepad.<br>Notice that in some cases, what may seem like directional buttons are in reality a joystick.</td>
+    </tr>
+    <tr>
+      <td valign="top"><code>axeThreshold</code></td>
+      <td valign="top">Number</td>
+      <td>Indicates the axe/joystick sensitivity threshold (when should the directional event be triggered).<br>Values must be numeric and range between 0.0 and 1.0 (included).</td>
+    </tr>
+    <tr>
+      <td valign="top"><code>buttons</code></td>
+      <td valign="top">Integer</td>
+      <td>Number of buttons available on the gamepad.</td>
     </tr>
     <tr>
       <td valign="top"><code>mapping</code></td>
@@ -35,6 +40,11 @@ The connected gamepads will be stored in a list of `gamepad` objects. **This `ga
         Possible values <code>"standard"</code> or <code>""</code>. <br><br>
         <strong>If the value is <code>""</code>, developers may want to prompt a remap option to the users, as the buttons may not match the default ones displayed below.</strong>.
       </td>
+    </tr>
+    <tr>
+      <td valign="top"><code>vibration</code></td>
+      <td valign="top">Boolean</td>
+      <td>Indicates if the vibration is supported for the gamepad/browser combination.<br>This is an experimental feature.</td>
     </tr>
   </tbody>
 </table>
@@ -67,6 +77,20 @@ The connected gamepads will be stored in a list of `gamepad` objects. **This `ga
         Example of use:<br><br>
         <pre><code>gamepad.off("select");</code></pre>
       </td>
+    </tr>
+    <tr>
+      <td valign="top"><code>.vibrate([INTENSITY], [DURATION])</code></td>
+      <td>
+        Triggers the gamepad vibration (if available). It can be called with up to two parameters<br><br>
+        <ul> 
+          <li>Intensity: the intensity of the vibration. It will be a number between 0 and 1.</li>
+          <li>Duration: the duration of the vibration in milliseconds.</li>
+        </ul>
+        It can also be called without parameters, in which case, the default values will be an intensity of 0.75 for a duration of 500 milliseconds (half a second).<br>
+        Example of use:<br><br>
+        <pre><code>// gamepad will vibrate 1 second at highest intensity
+gamepad.vibrate(1, 1000);</code></pre>
+     </td>
     </tr>
   </tbody>
 </table>
