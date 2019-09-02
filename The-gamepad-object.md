@@ -92,6 +92,14 @@ The connected gamepads will be stored in a list of `gamepad` objects. **This `ga
 gamepad.vibrate(1, 1000);</code></pre>
      </td>
     </tr>
+    <tr>
+      <td valign="top"><code>.set(PROPERTY, VALUE)</code></td>
+      <td>
+        Sets the value of a property. At the moment, only the <code>axeThreshold</code> property can be used with this method.<br>
+        Example of use:<br><br>
+        <pre><code>gamepad.set('axeThreshold', 0.5);</code></pre>
+      </td>
+    </tr>
   </tbody>
 </table>
   
