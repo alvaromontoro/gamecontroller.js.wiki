@@ -1,5 +1,15 @@
 ## Events for gameControl
 
+For the object `gameControl`, events are associated using the `.on()` method:
+
+```javascript
+gameControl.on('connect', gamepad => {
+  console.log('A new gamepad was connected!');
+});
+```
+
+Here is a list of the events that can be associated using `.on()`:
+
 <table>
   <thead>
     <tr>
@@ -30,6 +40,23 @@
 
 ## Events for gamepad
 
+The events for the `gamepad` objects work a little bit different. The event name, is the name of the button/direction that was activated (e.g. `button0`, `up`, etc.) And there are three functions that can be used to associate event handlers for them in different situations:
+
+- `.on()`: triggered every cycle, while the button/joystick is pressed/active.
+- `.before()`: triggered the first cycle that a button/joystick is pressed.
+- `.after()`: triggered the first cycle after a button/joystick stopped being pressed.
+
+All three functions can be chained and allow two parameters: the first one is the button/direction that was activated, and the second parameter is the callback function. Example:
+
+```javascript
+gamepad.on('button0',     () => { console.log('Button 0 still pressed...'); })
+       .before('button0', () => { console.log('Button 0 pressed...');       })
+       .after('button0',  () => { console.log('Button 0 was released';      });
+```
+
+To see the event flow and how the different events are lined-up and interact with each other, visit the [Event Flow wikipage](../EventFlow).
+
+These are the _events_ that can be passed as first parameter to the event functions:
 
 <table>
   <thead>
