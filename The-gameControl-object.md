@@ -52,6 +52,14 @@ After importing the library into your webpage/project, `gameControl` will be ava
         <pre><code>gameControl.getGamepads();</code></pre>
       </td>
     </tr>
+    <tr>
+      <td valign="top"><code>.set(PROPERTY, VALUE)</code></td>
+      <td>
+        Sets the value of a property. This property will be inherited by all the gamepads. At the moment, only the <code>axeThreshold</code> property can be used with this method.<br>
+        Example of use:<br><br>
+        <pre><code>gameControl.set('axeThreshold', 0.5);</code></pre>
+      </td>
+    </tr>
   </tbody>
 </table>
   
